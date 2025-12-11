@@ -2,32 +2,138 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --background: 232.68 7.000000000000001% 97%;
+    --foreground: 235.42 35% 6%;
+    --card: 300 50% 100%;
+    --card-foreground: 235.42 35% 6%;
+    --popover: 300 50% 100%;
+    --popover-foreground: 235.42 35% 6%;
+    --primary: 253.86 75% 49%;
+    --primary-foreground: 232.68 7.000000000000001% 97%;
+    --secondary: 215.29 95% 48%;
+    --secondary-foreground: 232.68 7.000000000000001% 97%;
+    --muted: 232.84 18% 91%;
+    --muted-foreground: 234.57 16% 43%;
+    --accent: 229.19 89% 65%;
+    --accent-foreground: 232.68 7.000000000000001% 97%;
+    --destructive: 357.18 100% 45%;
+    --destructive-foreground: 232.68 7.000000000000001% 97%;
+    --border: 232.84 18% 91%;
+    --input: 232.74 18% 95%;
+    --ring: 253.86 75% 49%;
+    --chart-1: 253.86 75% 49%;
+    --chart-2: 215.29 95% 48%;
+    --chart-3: 215.29 95% 48%;
+    --chart-4: 255.22 49% 52%;
+    --chart-5: 237.39 65% 57.99999999999999%;
+    --radius: 0.625rem;
+    --sidebar: 232.68 7.000000000000001% 97%;
+    --sidebar-foreground: 235.42 35% 6%;
+    --sidebar-primary: 253.86 75% 49%;
+    --sidebar-primary-foreground: 232.68 7.000000000000001% 97%;
+    --sidebar-accent: 215.29 95% 48%;
+    --sidebar-accent-foreground: 232.68 7.000000000000001% 97%;
+    --sidebar-border: 232.84 18% 91%;
+    --sidebar-ring: 253.86 75% 49%;
+  }
+
+  .dark {
+    --background: 235.06 28.000000000000004% 3%;
+    --foreground: 232.83 30% 95%;
+    --card: 233.64 14.000000000000002% 8%;
+    --card-foreground: 232.83 30% 95%;
+    --popover: 233.64 14.000000000000002% 8%;
+    --popover-foreground: 232.83 30% 95%;
+    --primary: 242.07 100% 73%;
+    --primary-foreground: 235.06 28.000000000000004% 3%;
+    --secondary: 215.69 100% 67%;
+    --secondary-foreground: 235.06 28.000000000000004% 3%;
+    --muted: 233.86 12% 20%;
+    --muted-foreground: 233.96 23% 67%;
+    --accent: 224.68 100% 77%;
+    --accent-foreground: 235.06 28.000000000000004% 3%;
+    --destructive: 358.8 69% 30%;
+    --destructive-foreground: 232.83 30% 95%;
+    --border: 234.14 16% 15%;
+    --input: 233.44 10% 11%;
+    --ring: 242.07 100% 73%;
+    --chart-1: 242.07 100% 73%;
+    --chart-2: 215.69 100% 67%;
+    --chart-3: 224.68 100% 77%;
+    --chart-4: 253.92 100% 74%;
+    --chart-5: 231.38 100% 77%;
+    --sidebar: 233.84 20% 5%;
+    --sidebar-foreground: 232.83 30% 95%;
+    --sidebar-primary: 242.07 100% 73%;
+    --sidebar-primary-foreground: 235.06 28.000000000000004% 3%;
+    --sidebar-accent: 215.69 100% 67%;
+    --sidebar-accent-foreground: 235.06 28.000000000000004% 3%;
+    --sidebar-border: 234.14 16% 15%;
+    --sidebar-ring: 242.07 100% 73%;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+
+@keyframes neon-glow {
+  0%,
+  100% {
+    opacity: 0.5;
   }
+  50% {
+    opacity: 1;
+  }
+}
+
+.dark .neon-glow {
+  animation: neon-glow 3s ease-in-out infinite;
 }
